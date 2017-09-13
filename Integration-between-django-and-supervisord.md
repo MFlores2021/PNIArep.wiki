@@ -3,18 +3,26 @@ For make sure that it starts automatically with the system and that it can autom
 For our application we will create a file named `/etc/supervisor/conf.d/pnia-cip-conf` with this content:
 
 `[program:pnia-cip]
+
 command=python manage.py runserver 8000
+
 directory=/var/apps/pnia-cip/pathogen
-istdout_logfile=/var/log/supervisor/pnia-cip.log
+
+stdout_logfile=/var/log/supervisor/pnia-cip.log
+
 redirect_stderr=true
+
 user=root`
 
 ## Start, stop or restart
 For check the status of your app or start, stop or restart it using supervisor.
 
 `sudo supervisorctl status pnia-cip
+
 sudo supervisorctl stop pnia-cip
+
 sudo supervisorctl start pnia-cip
+
 sudo supervisorctl restart pnia-cip
 `
 source:http://michal.karzynski.pl/blog/2013/06/09/django-nginx-gunicorn-virtualenv-supervisor/
