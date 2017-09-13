@@ -1,8 +1,9 @@
 ## To make an EBS volume available for use on Linux
 
-* `sudo file -s /dev/xvdg`
-* `sudo mkfs -t ext4 /dev/xvdg`
-* `mount /dev/xvdg /data`
+```sudo file -s /dev/xvdg
+sudo mkfs -t ext4 /dev/xvdg
+mount /dev/xvdg /data
+```
 
 ## To mount this EBS volume on every system reboot
 
